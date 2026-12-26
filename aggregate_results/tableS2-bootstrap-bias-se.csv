@@ -1,0 +1,25 @@
+Analysis,Outcome,Quantity,Estimate,95% CI (percentile),Bootstrap mean,Bias,SE,B
+Main (fixed predictions),Critical outcome,I(ESI;Y),0.06379,0.06234 to 0.06535,0.06383,+0.00004,0.00076,1000
+Main (fixed predictions),Critical outcome,I(Q*5;Y),0.08724,0.08566 to 0.08931,0.08739,+0.00016,0.00093,1000
+Main (fixed predictions),Critical outcome,I(R;Y) ceiling,0.09233,0.09070 to 0.09447,0.09248,+0.00016,0.00097,1000
+Main (fixed predictions),Critical outcome,U,0.19595,0.19217 to 0.19984,0.19602,+0.00007,0.00195,1000
+Main (fixed predictions),Critical outcome,Allocation loss,0.02345,0.02220 to 0.02506,0.02356,+0.00012,0.00071,1000
+Main (fixed predictions),Critical outcome,Capacity loss,0.00509,0.00480 to 0.00538,0.00509,+0.00000,0.00015,1000
+Main (fixed predictions),Hospital admission,I(ESI;Y),0.13097,0.12898 to 0.13301,0.13094,-0.00003,0.00105,1000
+Main (fixed predictions),Hospital admission,I(Q*5;Y),0.18511,0.18273 to 0.18788,0.18534,+0.00023,0.00136,1000
+Main (fixed predictions),Hospital admission,I(R;Y) ceiling,0.19562,0.19327 to 0.19848,0.19589,+0.00027,0.00136,1000
+Main (fixed predictions),Hospital admission,U,0.13124,0.12922 to 0.13329,0.13122,-0.00003,0.00105,1000
+Main (fixed predictions),Hospital admission,Allocation loss,0.05414,0.05153 to 0.05744,0.05440,+0.00025,0.00144,1000
+Main (fixed predictions),Hospital admission,Capacity loss,0.01051,0.01006 to 0.01101,0.01055,+0.00005,0.00024,1000
+Main (fixed predictions),72-h ED reattendance,I(ESI;Y),0.00162,0.00137 to 0.00194,0.00164,+0.00002,0.00015,1000
+Main (fixed predictions),72-h ED reattendance,I(Q*5;Y),0.00657,0.00521 to 0.00840,0.00665,+0.00008,0.00082,1000
+Main (fixed predictions),72-h ED reattendance,I(R;Y) ceiling,0.00712,0.00570 to 0.00908,0.00725,+0.00013,0.00088,1000
+Main (fixed predictions),72-h ED reattendance,U,0.00728,0.00620 to 0.00861,0.00736,+0.00008,0.00062,1000
+Main (fixed predictions),72-h ED reattendance,Allocation loss,0.00495,0.00369 to 0.00664,0.00501,+0.00006,0.00075,1000
+Main (fixed predictions),72-h ED reattendance,Capacity loss,0.00055,0.00047 to 0.00077,0.00060,+0.00006,0.00008,1000
+Refitting bootstrap,Critical outcome,I(ESI;Y),0.06379,0.06238 to 0.06539,0.06380,+0.00001,0.00078,200
+Refitting bootstrap,Critical outcome,I(Q*5;Y),0.08724,0.08925 to 0.09265,0.09083,+0.00359,0.00094,200
+Refitting bootstrap,Critical outcome,I(R;Y) ceiling,0.09233,0.09444 to 0.09790,0.09608,+0.00375,0.00097,200
+Refitting bootstrap,Critical outcome,U,0.19595,0.19267 to 0.19937,0.19593,-0.00002,0.00189,200
+Refitting bootstrap,Critical outcome,Allocation loss,0.02345,0.02560 to 0.02841,0.02703,+0.00358,0.00073,200
+Refitting bootstrap,Critical outcome,Capacity loss,0.00509,0.00493 to 0.00553,0.00525,+0.00016,0.00016,200

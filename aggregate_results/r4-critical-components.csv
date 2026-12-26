@@ -1,0 +1,7 @@
+esi,n,death_only,icu_only,both,either,critical_outcome_total,death_col,icu_col
+1.0,24014,230,6954,1244,8428,8428,in_hospital_death,icu_within_12h
+2.0,139390,889,11492,1043,13424,13424,in_hospital_death,icu_within_12h
+3.0,225024,408,2477,134,3019,3019,in_hospital_death,icu_within_12h
+4.0,28497,0,11,0,11,11,in_hospital_death,icu_within_12h
+5.0,1100,0,0,0,0,0,in_hospital_death,icu_within_12h
+Overall,418025,1527,20934,2421,24882,24882,in_hospital_death,icu_within_12h

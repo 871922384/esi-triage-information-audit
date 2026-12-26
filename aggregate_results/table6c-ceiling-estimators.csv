@@ -1,0 +1,7 @@
+Outcome,Risk model,"Ross kNN, k=3",k=5,k=10,DP 20 levels / 200 atoms,DP 20 / 500 atoms,Equal-frequency 20 bins,Equal-frequency 10 bins
+Critical outcome,GB,0.0240,0.0260,0.0377,0.0923,0.0924,0.0877,0.0802
+Critical outcome,LR,0.0532,0.0739,0.0814,—,—,—,—
+Hospital admission,GB,0.1557,0.1657,0.1813,0.1956,0.1957,0.1950,0.1919
+Hospital admission,LR,0.1589,0.1714,0.1753,—,—,—,—
+72-h ED reattendance,GB,0.0000,0.0000,0.0000,0.0071,0.0072,0.0067,0.0062
+72-h ED reattendance,LR,0.0015,0.0033,0.0033,—,—,—,—

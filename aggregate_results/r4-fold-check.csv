@@ -1,0 +1,7 @@
+outcome,model,n_rows,n_subjects,n_test_folds,rows_without_test_fold,subjects_in_multiple_test_folds,test_fold_rows
+critical_outcome,gb,418025,201214,5,0,0,83603|83605|83605|83605|83607
+critical_outcome,lr,418025,201214,5,0,0,83603|83605|83605|83605|83607
+hospitalization,gb,418025,201214,5,0,0,83606|83604|83605|83607|83603
+hospitalization,lr,418025,201214,5,0,0,83606|83604|83605|83607|83603
+reattendance_72h,gb,418025,201214,5,0,0,83606|83603|83605|83606|83605
+reattendance_72h,lr,418025,201214,5,0,0,83606|83603|83605|83606|83605

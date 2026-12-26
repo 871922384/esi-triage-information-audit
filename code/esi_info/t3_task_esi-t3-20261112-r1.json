@@ -1,0 +1,90 @@
+{
+ "run_id": "esi-t3-20261112-r1",
+ "data_root": "<DATA_ROOT>",
+ "work": "<WORK_DIR>",
+ "workers": 62,
+ "items": [
+  [
+   "main",
+   []
+  ],
+  [
+   "lr",
+   [
+    "--model",
+    "lr"
+   ]
+  ],
+  [
+   "death_flag",
+   [
+    "--death-definition",
+    "hospital_expire_flag"
+   ]
+  ],
+  [
+   "missing_esi",
+   [
+    "--include-missing-esi"
+   ]
+  ],
+  [
+   "first_visit",
+   [
+    "--first-visit"
+   ]
+  ],
+  [
+   "bins10",
+   [
+    "--risk-bins",
+    "10"
+   ]
+  ],
+  [
+   "bins50",
+   [
+    "--risk-bins",
+    "50"
+   ]
+  ],
+  [
+   "icu_ed_intime",
+   [
+    "--icu-clock",
+    "ed_intime"
+   ]
+  ],
+  [
+   "refit200",
+   [
+    "--bootstrap",
+    "200",
+    "--bootstrap-refit",
+    "--outcomes",
+    "critical_outcome"
+   ]
+  ]
+ ],
+ "data_sha": {
+  "ed/edstays.csv.gz": "33b3f4f07a075d725289241201fc39426437506688ebfc4cb69f45a5052a56d6",
+  "ed/triage.csv.gz": "fde3d5910215454feec9494fcd2248c3ff7d871001990a8ac43ef67289d4d0d3",
+  "hosp/admissions.csv.gz": "a9584ed88e9ed664a2f66f86a5cf9fd175c8bb0af50e3b6115598b19e978384e",
+  "hosp/patients.csv.gz": "4c7507de7ecad8c5ba7647ea4d26018e88ff6672c5fc22ab59c2a5697d687cdd",
+  "icu/icustays.csv.gz": "3c590ed37f1fb7a77a128f2f6961f836001512ba81adcd0dfeced2702f96bc5f"
+ },
+ "full_rows": 418025,
+ "mem_budget_gb": 84,
+ "mem_gb": {
+  "cohort": 2.0,
+  "discover": 5.0,
+  "idx": 1.5,
+  "cf": 6.0,
+  "boot_refit": 6.5,
+  "boot": 0.6,
+  "merge": 5.0
+ },
+ "soft_deadline_s": 39600,
+ "progress_interval_s": 30,
+ "mem_calibration_note": "Remote preflight 2026-11-12 (VmRSS): full-cohort gb cross-fit 4.8 GB, lr 2.4 GB, refit replicate >=4.0 GB, fixed replicate <0.8 GB; estimates scale with rows/418025 plus 0.5 GB; budget 84 of 94 GB, dispatch also blocked when MemAvailable < 6 GB."
+}

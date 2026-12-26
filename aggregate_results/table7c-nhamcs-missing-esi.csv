@@ -1,0 +1,13 @@
+Group,Years,Records,Weighted visits,Critical outcome rate,Admission rate
+ESI_1_5,2016-2022,"66,047",535.2 M,2.48%,13.54%
+ESI_1_5,2017-2022,"55,178",455.1 M,2.62%,14.22%
+missing_any,2016-2022,"30,492",243.2 M,2.59%,13.77%
+missing_any,2017-2022,"26,119",209.8 M,2.54%,13.88%
+missing_no_triage_reported(0),2016-2022,"2,548",19.4 M,2.01%,11.13%
+missing_no_triage_reported(0),2017-2022,"2,241",16.6 M,2.30%,12.15%
+missing_ESA_without_triage(7),2016-2022,"4,520",33.2 M,1.43%,11.22%
+missing_ESA_without_triage(7),2017-2022,"3,707",28.8 M,1.43%,11.19%
+missing_unknown(-8),2016-2022,"19,932",158.3 M,2.62%,14.23%
+missing_unknown(-8),2017-2022,"17,166",135.4 M,2.68%,14.39%
+missing_blank(-9),2016-2022,"3,492",32.3 M,3.99%,15.72%
+missing_blank(-9),2017-2022,"3,005",29.0 M,3.14%,15.18%

@@ -1,0 +1,4 @@
+Outcome,Prevalence,"H(Y), bits","H(ESI), bits","I(ESI;Y), bits (95% CI)","Miller–Madow I(ESI;Y), bits",U (95% CI)
+Critical outcome,5.95%,0.3255,1.5328,0.0638 (0.0623 to 0.0654),0.0638,0.196 (0.192 to 0.200)
+Hospital admission,47.32%,0.9979,1.5328,0.1310 (0.1290 to 0.1330),0.1310,0.131 (0.129 to 0.133)
+72-h ED reattendance,3.58%,0.2228,1.5328,0.0016 (0.0014 to 0.0019),0.0016,0.007 (0.006 to 0.009)

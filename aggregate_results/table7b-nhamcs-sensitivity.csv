@@ -1,0 +1,5 @@
+Analysis,Years,Outcome,Records,Weighted prevalence,"I(ESI;Y), bits (95% CI)",U (95% CI)
+Complete-case,2016-2022,Critical outcome,"64,486",2.54%,0.0240 (0.0198 to 0.0284),0.140 (0.121 to 0.167)
+Complete-case,2016-2022,Hospital admission,"65,718",13.62%,0.0632 (0.0549 to 0.0734),0.110 (0.097 to 0.125)
+Excluding 2016 (pre-specified),2017-2022,Critical outcome,"55,178",2.62%,0.0227 (0.0184 to 0.0277),0.130 (0.109 to 0.159)
+Excluding 2016 (pre-specified),2017-2022,Hospital admission,"55,178",14.22%,0.0663 (0.0579 to 0.0770),0.112 (0.100 to 0.128)

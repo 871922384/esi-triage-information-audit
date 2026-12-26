@@ -1,0 +1,717 @@
+{
+ "run_id": "esi-t3-20261113-r4",
+ "kind": "r4-items+supplement+oos",
+ "plans": [
+  "analysis-plan-r4",
+  "audit-response-specification",
+  "protocol-specification-r3",
+  "supplement-plan-r2",
+  "analysis-plan-r1"
+ ],
+ "entry": "python -m esi_info.supplement run --task <this file>",
+ "validate": "python -m esi_info.supplement validate <results> --anchor-results <r3 results>; python3 esi_info/shard_validate.py <results>",
+ "data_root": "<DATA_ROOT>",
+ "work": "<WORK_DIR>",
+ "workers": 126,
+ "data_sha": {
+  "ed/edstays.csv.gz": "33b3f4f07a075d725289241201fc39426437506688ebfc4cb69f45a5052a56d6",
+  "ed/triage.csv.gz": "fde3d5910215454feec9494fcd2248c3ff7d871001990a8ac43ef67289d4d0d3",
+  "hosp/admissions.csv.gz": "a9584ed88e9ed664a2f66f86a5cf9fd175c8bb0af50e3b6115598b19e978384e",
+  "hosp/patients.csv.gz": "4c7507de7ecad8c5ba7647ea4d26018e88ff6672c5fc22ab59c2a5697d687cdd",
+  "icu/icustays.csv.gz": "3c590ed37f1fb7a77a128f2f6961f836001512ba81adcd0dfeced2702f96bc5f"
+ },
+ "full_rows": 418025,
+ "n_boot": 1000,
+ "items": [
+  [
+   "main",
+   []
+  ],
+  [
+   "lr",
+   [
+    "--model",
+    "lr"
+   ]
+  ],
+  [
+   "death_flag",
+   [
+    "--death-definition",
+    "hospital_expire_flag"
+   ]
+  ],
+  [
+   "missing_esi",
+   [
+    "--include-missing-esi"
+   ]
+  ],
+  [
+   "first_visit",
+   [
+    "--first-visit"
+   ]
+  ],
+  [
+   "bins10",
+   [
+    "--risk-bins",
+    "10"
+   ]
+  ],
+  [
+   "bins50",
+   [
+    "--risk-bins",
+    "50"
+   ]
+  ],
+  [
+   "icu_ed_intime",
+   [
+    "--icu-clock",
+    "ed_intime"
+   ]
+  ]
+ ],
+ "oos": {
+  "outcomes": [
+   "critical_outcome",
+   "hospitalization",
+   "reattendance_72h"
+  ],
+  "models": [
+   "gb",
+   "lr"
+  ],
+  "n_boot": 1000,
+  "refit_boot": 1000,
+  "refit_outcomes": [
+   "critical_outcome",
+   "hospitalization",
+   "reattendance_72h"
+  ],
+  "n_splits": 5
+ },
+ "oos_note": "plan r4 §2B argv: --outcomes critical_outcome hospitalization reattendance_72h --models gb lr --n-boot 1000 --refit-boot 1000 --refit-outcomes critical_outcome hospitalization reattendance_72h; data = the main cohort of the 5 r3 tables (same cohort shard as item main). Run as coordinator shards: o_fit (6), o_refit (6000, draw b regenerated from the serial default_rng(20261024) stream), o_merge -> oos.write_oos_outputs; byte-identical to `cli oos-run` (tests/test_r4_run.py).",
+ "anchor": {
+  "source": "results_remote_esi-t3-20261113-r3 (vitals cleaned, visit-level folds); only risk-model-free quantities",
+  "model_column_markers": [
+   "I_R",
+   "Qstar",
+   "capacity",
+   "allocation",
+   "decomposition",
+   "plugin"
+  ],
+  "early": {
+   "critical_outcome|n": "418025",
+   "critical_outcome|prevalence": "0.05952275581603971",
+   "critical_outcome|H_Y_bits": "0.3255475177645654",
+   "critical_outcome|H_ESI_bits": "1.5327815864868548",
+   "critical_outcome|I_ESI_Y_bits": "0.06379009140720515",
+   "critical_outcome|U": "0.19594709812328495",
+   "hospitalization|n": "418025",
+   "hospitalization|prevalence": "0.47317504933915433",
+   "hospitalization|H_Y_bits": "0.9979227396686567",
+   "hospitalization|H_ESI_bits": "1.5327815864868548",
+   "hospitalization|I_ESI_Y_bits": "0.13096927466363706",
+   "hospitalization|U": "0.13124189825268756",
+   "reattendance_72h|n": "418025",
+   "reattendance_72h|prevalence": "0.03581364750912027",
+   "reattendance_72h|H_Y_bits": "0.22275707823361965",
+   "reattendance_72h|H_ESI_bits": "1.5327815864868548",
+   "reattendance_72h|I_ESI_Y_bits": "0.0016213807742031516",
+   "reattendance_72h|U": "0.007278694742542392",
+   "critical_outcome|merge|1.0+2.0": "0.04807784029561302",
+   "critical_outcome|merge|2.0+3.0": "0.04022625201807095",
+   "critical_outcome|merge|3.0+4.0": "0.06270844635236683",
+   "critical_outcome|merge|4.0+5.0": "0.06378865330237526",
+   "hospitalization|merge|1.0+2.0": "0.12925013693477228",
+   "hospitalization|merge|2.0+3.0": "0.06459016860719502",
+   "hospitalization|merge|3.0+4.0": "0.10547700080042954",
+   "hospitalization|merge|4.0+5.0": "0.13096195766963703",
+   "reattendance_72h|merge|1.0+2.0": "0.0015234926650626868",
+   "reattendance_72h|merge|2.0+3.0": "0.00045272956129660535",
+   "reattendance_72h|merge|3.0+4.0": "0.0015908990591322336",
+   "reattendance_72h|merge|4.0+5.0": "0.001616356971131605"
+  },
+  "items": {
+   "main-summary.csv": {
+    "sha256": "dc4d8c4b25e0bd3c64ed018188c256bcdc9dbfc2faaa2a23c6ca9558db83a9a9",
+    "columns": [
+     "outcome",
+     "n",
+     "prevalence",
+     "H_Y_bits",
+     "H_ESI_bits",
+     "I_ESI_Y_bits",
+     "U",
+     "I_ESI_Y_bits_gb",
+     "U_gb",
+     "I_ESI_Y_bits_gb_ci95_low",
+     "I_ESI_Y_bits_gb_ci95_high",
+     "U_gb_ci95_low",
+     "U_gb_ci95_high"
+    ],
+    "rows": 3
+   },
+   "main-fairness.csv": {
+    "sha256": "ff510161aa6cac536fd0041c3e87029f12d716c87fb3158756725176aff66ad3",
+    "columns": [
+     "outcome",
+     "stratifier",
+     "stratum",
+     "n",
+     "I_ESI_Y_bits",
+     "prevalence",
+     "U"
+    ],
+    "rows": 135
+   },
+   "main-curve.csv": {
+    "sha256": "c43adba5e07ac35ca03d2272b4bfef8ed05f6c7731745393d24d469e698db66f",
+    "columns": [
+     "outcome",
+     "model",
+     "k"
+    ],
+    "rows": 21
+   },
+   "main-merges.csv": {
+    "sha256": "83a892e1714f8a00042174bf28a458843abe2463e226a04e3f657519ba22ec79",
+    "columns": [
+     "outcome",
+     "merged_levels",
+     "I_ESI_Y_bits",
+     "n"
+    ],
+    "rows": 12
+   },
+   "lr-summary.csv": {
+    "sha256": "e32a23435738ca335e23cbc0106ba488595b5c97d57222e8fad09689e713d93f",
+    "columns": [
+     "outcome",
+     "n",
+     "prevalence",
+     "H_Y_bits",
+     "H_ESI_bits",
+     "I_ESI_Y_bits",
+     "U",
+     "I_ESI_Y_bits_lr",
+     "U_lr",
+     "I_ESI_Y_bits_lr_ci95_low",
+     "I_ESI_Y_bits_lr_ci95_high",
+     "U_lr_ci95_low",
+     "U_lr_ci95_high"
+    ],
+    "rows": 3
+   },
+   "lr-fairness.csv": {
+    "sha256": "ff510161aa6cac536fd0041c3e87029f12d716c87fb3158756725176aff66ad3",
+    "columns": [
+     "outcome",
+     "stratifier",
+     "stratum",
+     "n",
+     "I_ESI_Y_bits",
+     "prevalence",
+     "U"
+    ],
+    "rows": 135
+   },
+   "lr-curve.csv": {
+    "sha256": "bcc6d2620cd7bc938de6093bacfc56f3790e2588f3a10af18f1ef0d0c7a4e58e",
+    "columns": [
+     "outcome",
+     "model",
+     "k"
+    ],
+    "rows": 21
+   },
+   "lr-merges.csv": {
+    "sha256": "83a892e1714f8a00042174bf28a458843abe2463e226a04e3f657519ba22ec79",
+    "columns": [
+     "outcome",
+     "merged_levels",
+     "I_ESI_Y_bits",
+     "n"
+    ],
+    "rows": 12
+   },
+   "death_flag-summary.csv": {
+    "sha256": "a6d5edba351b1028494e84b8fcddee7ddb4b9e66b1f0dbef821b8abef97a6c44",
+    "columns": [
+     "outcome",
+     "n",
+     "prevalence",
+     "H_Y_bits",
+     "H_ESI_bits",
+     "I_ESI_Y_bits",
+     "U",
+     "I_ESI_Y_bits_gb",
+     "U_gb",
+     "I_ESI_Y_bits_gb_ci95_low",
+     "I_ESI_Y_bits_gb_ci95_high",
+     "U_gb_ci95_low",
+     "U_gb_ci95_high"
+    ],
+    "rows": 3
+   },
+   "death_flag-fairness.csv": {
+    "sha256": "58ce28b2ce5b98bbc5def872b04bd8a8da5ada73bf98eb52eebb8ccb675453c3",
+    "columns": [
+     "outcome",
+     "stratifier",
+     "stratum",
+     "n",
+     "I_ESI_Y_bits",
+     "prevalence",
+     "U"
+    ],
+    "rows": 135
+   },
+   "death_flag-curve.csv": {
+    "sha256": "c43adba5e07ac35ca03d2272b4bfef8ed05f6c7731745393d24d469e698db66f",
+    "columns": [
+     "outcome",
+     "model",
+     "k"
+    ],
+    "rows": 21
+   },
+   "death_flag-merges.csv": {
+    "sha256": "523a0f42d5602336bf98d19d03acbdfa84c907c26e895d028452643b023a0ccc",
+    "columns": [
+     "outcome",
+     "merged_levels",
+     "I_ESI_Y_bits",
+     "n"
+    ],
+    "rows": 12
+   },
+   "missing_esi-summary.csv": {
+    "sha256": "13400dfdc7ffd03cfe99117d72e882846d292d5af852522021bf7d7a2bc16438",
+    "columns": [
+     "outcome",
+     "n",
+     "prevalence",
+     "H_Y_bits",
+     "H_ESI_bits",
+     "I_ESI_Y_bits",
+     "U",
+     "I_ESI_Y_bits_gb",
+     "U_gb",
+     "I_ESI_Y_bits_gb_ci95_low",
+     "I_ESI_Y_bits_gb_ci95_high",
+     "U_gb_ci95_low",
+     "U_gb_ci95_high"
+    ],
+    "rows": 3
+   },
+   "missing_esi-fairness.csv": {
+    "sha256": "6622de369949af7e35f5ce81472034d101c3fadfc2cb0296bd1b35027d5956a7",
+    "columns": [
+     "outcome",
+     "stratifier",
+     "stratum",
+     "n",
+     "I_ESI_Y_bits",
+     "prevalence",
+     "U"
+    ],
+    "rows": 135
+   },
+   "missing_esi-curve.csv": {
+    "sha256": "c43adba5e07ac35ca03d2272b4bfef8ed05f6c7731745393d24d469e698db66f",
+    "columns": [
+     "outcome",
+     "model",
+     "k"
+    ],
+    "rows": 21
+   },
+   "missing_esi-merges.csv": {
+    "sha256": "b3c759c537bed39cd4d3f0bd63840b8c570ec5a63c7695ba5f13b6a148175480",
+    "columns": [
+     "outcome",
+     "merged_levels",
+     "I_ESI_Y_bits",
+     "n"
+    ],
+    "rows": 15
+   },
+   "first_visit-summary.csv": {
+    "sha256": "e3d39a50d13794dcb5ca4bda56d44beb62bd6306dcbb051464a47aa15df6b96c",
+    "columns": [
+     "outcome",
+     "n",
+     "prevalence",
+     "H_Y_bits",
+     "H_ESI_bits",
+     "I_ESI_Y_bits",
+     "U",
+     "I_ESI_Y_bits_gb",
+     "U_gb",
+     "I_ESI_Y_bits_gb_ci95_low",
+     "I_ESI_Y_bits_gb_ci95_high",
+     "U_gb_ci95_low",
+     "U_gb_ci95_high"
+    ],
+    "rows": 3
+   },
+   "first_visit-fairness.csv": {
+    "sha256": "ebdd85745d4a003e47a969dab52992df205f9751fccb45550593ccda19598fb4",
+    "columns": [
+     "outcome",
+     "stratifier",
+     "stratum",
+     "n",
+     "I_ESI_Y_bits",
+     "prevalence",
+     "U"
+    ],
+    "rows": 135
+   },
+   "first_visit-curve.csv": {
+    "sha256": "c43adba5e07ac35ca03d2272b4bfef8ed05f6c7731745393d24d469e698db66f",
+    "columns": [
+     "outcome",
+     "model",
+     "k"
+    ],
+    "rows": 21
+   },
+   "first_visit-merges.csv": {
+    "sha256": "2693e4e2dc6a2bac4bc082e3e9c8f1b7ef3638e5d9861803709dbda2e2a9c1c2",
+    "columns": [
+     "outcome",
+     "merged_levels",
+     "I_ESI_Y_bits",
+     "n"
+    ],
+    "rows": 12
+   },
+   "bins10-summary.csv": {
+    "sha256": "dc4d8c4b25e0bd3c64ed018188c256bcdc9dbfc2faaa2a23c6ca9558db83a9a9",
+    "columns": [
+     "outcome",
+     "n",
+     "prevalence",
+     "H_Y_bits",
+     "H_ESI_bits",
+     "I_ESI_Y_bits",
+     "U",
+     "I_ESI_Y_bits_gb",
+     "U_gb",
+     "I_ESI_Y_bits_gb_ci95_low",
+     "I_ESI_Y_bits_gb_ci95_high",
+     "U_gb_ci95_low",
+     "U_gb_ci95_high"
+    ],
+    "rows": 3
+   },
+   "bins10-fairness.csv": {
+    "sha256": "ff510161aa6cac536fd0041c3e87029f12d716c87fb3158756725176aff66ad3",
+    "columns": [
+     "outcome",
+     "stratifier",
+     "stratum",
+     "n",
+     "I_ESI_Y_bits",
+     "prevalence",
+     "U"
+    ],
+    "rows": 135
+   },
+   "bins10-curve.csv": {
+    "sha256": "c43adba5e07ac35ca03d2272b4bfef8ed05f6c7731745393d24d469e698db66f",
+    "columns": [
+     "outcome",
+     "model",
+     "k"
+    ],
+    "rows": 21
+   },
+   "bins10-merges.csv": {
+    "sha256": "83a892e1714f8a00042174bf28a458843abe2463e226a04e3f657519ba22ec79",
+    "columns": [
+     "outcome",
+     "merged_levels",
+     "I_ESI_Y_bits",
+     "n"
+    ],
+    "rows": 12
+   },
+   "bins50-summary.csv": {
+    "sha256": "dc4d8c4b25e0bd3c64ed018188c256bcdc9dbfc2faaa2a23c6ca9558db83a9a9",
+    "columns": [
+     "outcome",
+     "n",
+     "prevalence",
+     "H_Y_bits",
+     "H_ESI_bits",
+     "I_ESI_Y_bits",
+     "U",
+     "I_ESI_Y_bits_gb",
+     "U_gb",
+     "I_ESI_Y_bits_gb_ci95_low",
+     "I_ESI_Y_bits_gb_ci95_high",
+     "U_gb_ci95_low",
+     "U_gb_ci95_high"
+    ],
+    "rows": 3
+   },
+   "bins50-fairness.csv": {
+    "sha256": "ff510161aa6cac536fd0041c3e87029f12d716c87fb3158756725176aff66ad3",
+    "columns": [
+     "outcome",
+     "stratifier",
+     "stratum",
+     "n",
+     "I_ESI_Y_bits",
+     "prevalence",
+     "U"
+    ],
+    "rows": 135
+   },
+   "bins50-curve.csv": {
+    "sha256": "c43adba5e07ac35ca03d2272b4bfef8ed05f6c7731745393d24d469e698db66f",
+    "columns": [
+     "outcome",
+     "model",
+     "k"
+    ],
+    "rows": 21
+   },
+   "bins50-merges.csv": {
+    "sha256": "83a892e1714f8a00042174bf28a458843abe2463e226a04e3f657519ba22ec79",
+    "columns": [
+     "outcome",
+     "merged_levels",
+     "I_ESI_Y_bits",
+     "n"
+    ],
+    "rows": 12
+   },
+   "icu_ed_intime-summary.csv": {
+    "sha256": "86d328d7355de82fb1329ed074227ee151972e44edf57ae882b86fe0c7ee035e",
+    "columns": [
+     "outcome",
+     "n",
+     "prevalence",
+     "H_Y_bits",
+     "H_ESI_bits",
+     "I_ESI_Y_bits",
+     "U",
+     "I_ESI_Y_bits_gb",
+     "U_gb",
+     "I_ESI_Y_bits_gb_ci95_low",
+     "I_ESI_Y_bits_gb_ci95_high",
+     "U_gb_ci95_low",
+     "U_gb_ci95_high"
+    ],
+    "rows": 3
+   },
+   "icu_ed_intime-fairness.csv": {
+    "sha256": "00cb52a8276e5a95b3461f527c10eac5f3afbac8d2523f10b9faadfbbf058178",
+    "columns": [
+     "outcome",
+     "stratifier",
+     "stratum",
+     "n",
+     "I_ESI_Y_bits",
+     "prevalence",
+     "U"
+    ],
+    "rows": 135
+   },
+   "icu_ed_intime-curve.csv": {
+    "sha256": "c43adba5e07ac35ca03d2272b4bfef8ed05f6c7731745393d24d469e698db66f",
+    "columns": [
+     "outcome",
+     "model",
+     "k"
+    ],
+    "rows": 21
+   },
+   "icu_ed_intime-merges.csv": {
+    "sha256": "1c9ddf3bbc8c2336d3f67dc7918a685afaca65e1b88f04cae1e72021a21accd9",
+    "columns": [
+     "outcome",
+     "merged_levels",
+     "I_ESI_Y_bits",
+     "n"
+    ],
+    "rows": 12
+   }
+  },
+  "sup_tables": {
+   "r3-baseline.csv": {
+    "sha256": "b853d85b9a094c605b66b7d9dcbec3cd0661176791ac38255a5e1ebc11fb7754",
+    "columns": [
+     "group",
+     "variable",
+     "level",
+     "n",
+     "pct",
+     "median",
+     "q1",
+     "q3",
+     "missing_n",
+     "missing_pct"
+    ],
+    "rows": 202
+   },
+   "r3-esi-levels.csv": {
+    "sha256": "333c02852b29fca80e7ae9a0e2053806c0860e126a16734ffbfad75417241ada",
+    "columns": [
+     "esi",
+     "n",
+     "share",
+     "critical_outcome_events",
+     "critical_outcome_rate",
+     "hospitalization_events",
+     "hospitalization_rate",
+     "reattendance_72h_events",
+     "reattendance_72h_rate"
+    ],
+    "rows": 5
+   },
+   "r3-fairness.csv": {
+    "sha256": "34d78d490abb175a73864017edf5d8057189c9fa8dacea1eb8063ecf900f4093",
+    "columns": [
+     "outcome",
+     "attribute",
+     "stratum",
+     "is_reference",
+     "reference_is_largest",
+     "n",
+     "prevalence",
+     "U",
+     "U_ci95_low",
+     "U_ci95_high",
+     "I_ESI_Y_bits",
+     "I_ci95_low",
+     "I_ci95_high",
+     "U_minus_ref",
+     "U_minus_ref_ci95_low",
+     "U_minus_ref_ci95_high",
+     "within_10pct_of_ref_U"
+    ],
+    "rows": 51
+   },
+   "r3-fairness-race-detail.csv": {
+    "sha256": "ee10990d8433873abdbeee0e4fff1cf3b3d84f17626e8d1d94ab2f4940d9f94e",
+    "columns": [
+     "outcome",
+     "race_raw",
+     "race_group",
+     "n",
+     "prevalence",
+     "U",
+     "I_ESI_Y_bits"
+    ],
+    "rows": 99
+   },
+   "r3-fairness-tests.csv": {
+    "sha256": "baed74e1857f253f7ae6051d76eb078d7894d9cdf3f6797be7d6dfce3eaad3d6",
+    "columns": [
+     "outcome",
+     "attribute",
+     "reference",
+     "wald_stat",
+     "df",
+     "p_raw",
+     "information_parity",
+     "note",
+     "p_holm"
+    ],
+    "rows": 12
+   },
+   "r3-flow.csv": {
+    "sha256": "d8f02ada46a186b0e92786528f7356c6412c1567174234848a28a07f6a15b6dc",
+    "columns": [
+     "step",
+     "visits",
+     "patients"
+    ],
+    "rows": 7
+   },
+   "r3-merges-delta.csv": {
+    "sha256": "49014f893a6a12ddf6229c5393655217477ae02d79c77f62be23f0c750942f46",
+    "columns": [
+     "outcome",
+     "merged_levels",
+     "I_merged_Y_bits",
+     "delta_I_bits",
+     "delta_I_ci95_low",
+     "delta_I_ci95_high",
+     "delta_over_I_ESI",
+     "delta_over_I_ESI_ci95_low",
+     "delta_over_I_ESI_ci95_high",
+     "negligible_ci_upper_lt_5pct"
+    ],
+    "rows": 12
+   },
+   "r3-year-group.csv": {
+    "sha256": "727358068cf5487f357af3058ac798246e8070c983ad0dbb8621821da34a48cd",
+    "columns": [
+     "outcome",
+     "anchor_year_group",
+     "n",
+     "prevalence",
+     "prevalence_ci95_low",
+     "prevalence_ci95_high",
+     "I_ESI_Y_bits",
+     "I_ci95_low",
+     "I_ci95_high",
+     "U",
+     "U_ci95_low",
+     "U_ci95_high"
+    ],
+    "rows": 12
+   },
+   "r3-main-ratios.csv": {
+    "sha256": "fac3fdce800001cc38da309b86dba42a04711c54b3faa63ac06c289b99283ab8",
+    "columns": [
+     "outcome",
+     "quantity",
+     "estimate",
+     "ci95_low",
+     "ci95_high",
+     "boot_mean",
+     "boot_bias",
+     "boot_se"
+    ],
+    "rows": 9
+   }
+  }
+ },
+ "mem_budget_gb": 147,
+ "mem_gb": {
+  "cohort": 2.0,
+  "discover": 5.0,
+  "idx": 1.5,
+  "cf": 6.0,
+  "boot_refit": 6.5,
+  "boot": 0.6,
+  "merge": 5.0,
+  "s_prep": 5.0,
+  "s_rep": 1.2,
+  "s_ksg": 1.5,
+  "s_desc": 6.0,
+  "s_merge": 4.0,
+  "s_anchor": 0.3,
+  "s_bias": 2.0,
+  "o_fit": 4.0,
+  "o_refit": 3.0,
+  "o_merge": 4.0
+ },
+ "soft_deadline_s": 39600,
+ "progress_interval_s": 30,
+ "hardware_note": "rycpu2.9gpu.com:11029 checked 2026-11-13 17:00 CST: nproc 128 (AMD EPYC 9754, 2x64, 1 thread/core), MemTotal 157 GiB, 127 GB free disk. workers = 128 - 2; mem_budget = 157 - 10 GiB headroom; dispatch also blocked when MemAvailable < 6 GiB. Results do not depend on W (tests/test_r4_run.py W=1 vs W=3).",
+ "mem_calibration_note": "Remote preflight 2026-11-12 (VmRSS): full-cohort gb cross-fit 4.8 GB, lr 2.4 GB, refit replicate >=4.0 GB, fixed replicate <0.8 GB; estimates scale with rows/418025 plus 0.5 GB; budget 84 of 94 GB, dispatch also blocked when MemAvailable < 6 GB. Supplement phases: s_rep measured on demo tiled to 418,025 rows (max RSS 0.34 GB, 8.6 s on the Mac); s_prep/s_desc/s_merge conservative. r4: o_refit (one grouped refit replicate, 418,025 rows) measured on the demo tiled to 418,025 rows on the Mac: peak RSS 1.56 GB gb / 1.47 GB lr (24.7 s / 8.7 s); r3 remote VmHWM max over all phases 2.05 GB; estimate 3.0 GB. o_fit (crossfit + 1000 fixed-label replicates) 4.0 GB.",
+ "scheduler_note": "shard_run.Coordinator.admit: EASY-backfill single memory reservation (tested: test_scheduler_memory_reservation)."
+}

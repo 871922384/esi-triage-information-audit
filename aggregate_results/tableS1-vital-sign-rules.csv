@@ -1,0 +1,8 @@
+Vital sign,Records,Missing or non-numeric before rules,Set missing as implausible,Truncated to valid low,Truncated to valid high
+Temperature,"425,087","23,415",488,29,0
+Heart rate,"425,087","17,090",<10,0,0
+Respiratory rate,"425,087","20,353",<10,0,0
+SpO2,"425,087","20,596",41,0,<10
+Systolic BP,"425,087","18,291",16,0,0
+Diastolic BP,"425,087","19,091",395,0,0
+Pain score,"425,087","27,031","11,205",0,0

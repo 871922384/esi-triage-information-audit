@@ -1,0 +1,8 @@
+vital,nhamcs_item,records,missing_by_codebook_code,present_after_codes,set_missing_by_xie_outlier_rule,clipped_to_valid_low,clipped_to_valid_high
+temperature,TEMPF,66047,2591,63456,0,0,0
+heartrate,PULSE,66047,2077,63970,0,0,0
+resprate,RESPR,66047,1655,64392,0,0,0
+o2sat,POPCT,66047,2078,63969,0,0,0
+sbp,BPSYS,66047,1181,64866,0,0,0
+dbp,BPDIAS,66047,1240,64807,0,0,0
+pain,PAINSCALE,66047,14002,52045,0,0,0
